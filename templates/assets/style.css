@@ -57,22 +57,27 @@ textarea {
     margin: 0;
 }
 
-.navigation button {
+.navigation button,
+.navigation .nav-button {
     border: 1px solid #941c2f;
     border-radius: 4px;
     background-color: #a31f34;
     color: #ffffff;
     cursor: pointer;
+    display: inline-block;
     font: inherit;
     line-height: 1.2;
     padding: 0.45em 0.8em;
+    text-decoration: none;
 }
 
-.navigation button:hover {
+.navigation button:hover,
+.navigation .nav-button:hover {
     background-color: #941c2f;
 }
 
-.navigation button:focus-visible {
+.navigation button:focus-visible,
+.navigation .nav-button:focus-visible {
     outline: 3px solid #e7a33e;
     outline-offset: 2px;
 }
@@ -84,7 +89,8 @@ textarea {
     }
 
     .navigation form,
-    .navigation button {
+    .navigation button,
+    .navigation .nav-button {
         width: 100%;
     }
 }

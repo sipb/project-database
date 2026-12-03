@@ -1,37 +1,27 @@
 import os
 import secrets
 
-from flask import Flask, Response, abort, redirect, request, send_from_directory
+from flask import Flask, Response, redirect, request, send_from_directory
 
 from .routes import (
     addproject,
     approveproject,
-    authdebug,
     confirmproject,
     editproject,
     faq,
-    newmemberform,
-    newmemberreview,
     performaddproject,
     performapproveproject,
     performconfirmproject,
     performeditproject,
-    performnewmemberform,
-    performrespondnewmember,
     performrollback,
     projecthistory,
     projectjson,
     projectlist,
-    respondnewmember,
 )
 from .services import sendreminders as sendreminders
 from .utils import templateutils
 
 app = Flask(__name__)
-
-debug = os.environ.get("FLASK_DEBUG", "0") == "1"
-app.config["DEBUG"] = debug
-print("DEBUG =", debug)
 
 app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY")
 # this is only used for debugging
@@ -67,31 +57,6 @@ def route_editproject():
 @app.route("/faq")
 def route_faq():
     return Response(faq.view(), mimetype="text/html")
-
-
-@app.route("/newmemberform")
-def route_newmemberform():
-    return Response(newmemberform.view(), mimetype="text/html")
-
-
-@app.route("/performnewmemberform", methods=["POST"])
-def route_performnewmemberform():
-    return Response(performnewmemberform.view(request.values), mimetype="text/html")
-
-
-@app.route("/newmemberreview")
-def route_newmemberreview():
-    return Response(newmemberreview.view(), mimetype="text/html")
-
-
-@app.route("/respondnewmember")
-def route_respondnewmember():
-    return Response(respondnewmember.view(request.values), mimetype="text/html")
-
-
-@app.route("/performrespondnewmember", methods=["POST"])
-def route_performrespondnewmember():
-    return Response(performrespondnewmember.view(request.values), mimetype="text/html")
 
 
 @app.route("/performaddproject", methods=["POST"])
@@ -140,31 +105,6 @@ def route_index():
     return route_projectlist()
 
 
-@app.route("/authdebug", methods=["GET", "POST"])
-def route_authdebug():
-    if not app.debug:
-        abort(404)
-
-    action = request.values.get("action", "login")
-    if request.method == "POST":
-        email = (request.form.get("debugemail") or "").strip().lower()
-        from flask import session
-
-        if email.count("@") != 1 or not email.endswith("@mit.edu"):
-            abort(400)
-
-        session["debug_email"] = email
-        return redirect("/projectlist")
-
-    if action == "logout":
-        from flask import session
-
-        session.pop("debug_email", None)
-        return redirect("/projectlist")
-
-    return Response(authdebug.view(), mimetype="text/html")
-
-
 @app.route("/hlogin")
 def route_login():
     return redirect("/")
@@ -177,5 +117,4 @@ def route_logout():
 
 def main():
     """Run the dev server"""
-    # TODO: Run sendreminders every hour
-    app.run(debug=debug)
+    app.run(debug=True)

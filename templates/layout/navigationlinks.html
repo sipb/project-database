@@ -1,30 +1,14 @@
 <nav class="navigation" aria-label="Primary navigation">
     {% if not user %}
-    <a href="{{ authlink }}">Sign In</a>
+    <a href="{{ authlink }}" class="nav-button">Sign In</a>
     {% else %}
     <span>Signed in as {{ user }}</span>
-    <form action="{{ deauthlink }}" method="get">
-        <input hidden name="action" value="logout" />
-        <button type="submit">Sign out</button>
-    </form>
+    <a href="{{ deauthlink }}" class="nav-button">Sign Out</a>
     {% endif %}
-    <form action="projectlist" method="get">
-        <button type="submit">Project List</button>
-    </form>
+    <a href="projectlist" class="nav-button">Project List</a>
     {% if can_add %}
-    <form action="addproject" method="get">
-        <button type="submit">Add Project</button>
-    </form>
+    <a href="addproject" class="nav-button">Add Project</a>
     {% endif %}
-    <form action="newmemberform" method="get">
-        <button type="submit">New Member Form</button>
-    </form>
-    {% if can_approve %}
-    <form action="newmemberreview" method="get">
-        <button type="submit">Review New Members</button>
-    </form>
-    {% endif %}
-    <form action="faq" method="get">
-        <button type="submit">FAQ</button>
-    </form>
+    <a href="https://forms.sipb.cloud/sipb-new-member-form" class="nav-button">New Member Form</a>
+    <a href="faq" class="nav-button">FAQ</a>
 </nav>

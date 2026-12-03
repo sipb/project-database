@@ -11,6 +11,10 @@ Reformat: `uv format`
 
 Type checker: `uv check`
 
-Linter: `ruff check`
+Linter: `uvx ruff check`
 
 Run tests: `uv run -m unittest discover -s tests`
+
+## TODO
+
+Figure out what to do with the `sendreminders` script
