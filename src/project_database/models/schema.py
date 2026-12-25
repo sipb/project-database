@@ -35,6 +35,9 @@ session = db.orm.sessionmaker(bind=sqlengine)()  # main object used for queries
 
 
 class HistoryMixin:
+    # Make the type checker happy
+    __table__: db.Table
+
     author = db.orm.mapped_column(db.String(50), nullable=False)
     # action can be 'create', 'update', 'delete', 'same'
     action = db.orm.mapped_column(db.String(25), nullable=False)
@@ -57,6 +60,9 @@ class HistoryMixin:
 
 
 class ProjectsBase:
+    # Make the type checker happy
+    __table__: db.Table
+
     # project_id and name must be defined in subclasses, as they have special
     # constraints which differ between the main table and the history table.
 
@@ -129,6 +135,9 @@ class ProjectsHistory(SQLBase, ProjectsBase, HistoryMixin):
 
 
 class ContactEmailsBase:
+    # Make the type checker happy
+    __table__: db.Table
+
     id = db.orm.mapped_column(
         db.Integer(), nullable=False, primary_key=True, autoincrement=True
     )
@@ -169,6 +178,9 @@ class ContactEmailsHistory(SQLBase, ContactEmailsBase, HistoryMixin):
 
 
 class RolesBase:
+    # Make the type checker happy
+    __table__: db.Table
+
     id = sqlalchemy.Column(
         sqlalchemy.Integer(), nullable=False, primary_key=True, autoincrement=True
     )

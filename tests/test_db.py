@@ -1,5 +1,7 @@
 # testutils MUST be imported first to set up test configuration properly!
 
+from typing import Any
+
 import testutils
 
 from project_database.models import db, schema
@@ -33,7 +35,7 @@ CONTACTS = [
     },
 ]
 
-ROLES = [
+ROLES: list[dict[str, Any]] = [
     {
         "role": "Support Tech",
         "description": (
@@ -59,7 +61,7 @@ ROLES = [
     },
 ]
 
-LINKS = [
+LINKS: list[dict[str, Any]] = [
     {"link": "https://sipb.mit.edu/", "index": 0},
     {"link": "https://hwops.mit.edu/", "index": 1},
 ]
